@@ -1,0 +1,418 @@
+{
+  "name": "Gattino",
+  "format": "jpg",
+  "background": "white",
+  "display_size_px": { "all_cat_states": 96, "star": 56, "min": 64, "max": 128 },
+  "facing": "right",
+  "mirror_for_left": true,
+  "notes": "Two packs: orange (sprites/{state}/) and black (sprites/black/{state}/). White/magenta backgrounds → transparent via protected edge flood (filled silhouette, not convex hull). Play is 8 frames; play_together is 6. Letterbox to 96px. Meow 02–03 bake in yellow MEOW text. Cling shows claws. Star summons black. Right-click quit with DBZ vanish. Cross-monitor jump only at screen edges.",
+  "default_pack": "orange",
+  "packs": {
+    "orange": {
+      "character": "orange_tabby",
+      "label": "Orange tabby",
+      "states": {
+        "sit": {
+          "loop": true,
+          "folder": "sprites/sit",
+          "frames": [
+            { "file": "sit_01.jpg", "duration_ms": 1800 },
+            { "file": "sit_02.jpg", "duration_ms": 140 },
+            { "file": "sit_03.jpg", "duration_ms": 900 },
+            { "file": "sit_04.jpg", "duration_ms": 700 }
+          ],
+          "description": "Idle sit: hold → blink → ear twitch → tail twitch."
+        },
+        "walk": {
+          "loop": true,
+          "folder": "sprites/walk",
+          "frame_duration_ms": 120,
+          "frames": [
+            { "file": "walk_01.jpg", "duration_ms": 120 },
+            { "file": "walk_02.jpg", "duration_ms": 120 }
+          ],
+          "description": "2-frame side-view RIGHT walk."
+        },
+        "sleep": {
+          "loop": true,
+          "folder": "sprites/sleep",
+          "frame_duration_ms": 320,
+          "frames": [
+            { "file": "sleep_01.jpg", "duration_ms": 320 },
+            { "file": "sleep_02.jpg", "duration_ms": 320 },
+            { "file": "sleep_03.jpg", "duration_ms": 360 },
+            { "file": "sleep_04.jpg", "duration_ms": 400 }
+          ],
+          "description": "Curl / breathe / Zz progression."
+        },
+        "wake": {
+          "loop": false,
+          "folder": "sprites/wake",
+          "frame_duration_ms": 180,
+          "frames": [
+            { "file": "wake_01.jpg", "duration_ms": 200 },
+            { "file": "wake_02.jpg", "duration_ms": 180 },
+            { "file": "wake_03.jpg", "duration_ms": 160 },
+            { "file": "wake_04.jpg", "duration_ms": 160 }
+          ],
+          "next": "sit",
+          "description": "Sleep → stretch → sit."
+        },
+        "pet": {
+          "loop": false,
+          "folder": "sprites/pet",
+          "frame_duration_ms": 160,
+          "frames": [
+            { "file": "pet_01.jpg", "duration_ms": 140 },
+            { "file": "pet_02.jpg", "duration_ms": 180 },
+            { "file": "pet_03.jpg", "duration_ms": 160 },
+            { "file": "pet_04.jpg", "duration_ms": 160 }
+          ],
+          "next": "sit",
+          "description": "Double-click → pet."
+        },
+        "meow": {
+          "loop": false,
+          "folder": "sprites/meow",
+          "frame_duration_ms": 140,
+          "frames": [
+            { "file": "meow_01.jpg", "duration_ms": 100 },
+            { "file": "meow_02.jpg", "duration_ms": 220 },
+            { "file": "meow_03.jpg", "duration_ms": 200 },
+            { "file": "meow_04.jpg", "duration_ms": 120 }
+          ],
+          "next": "sit",
+          "description": "Closed → open+yellow MEOW bubble → hold → closing."
+        },
+        "reach": {
+          "loop": false,
+          "folder": "sprites/reach",
+          "frame_duration_ms": 140,
+          "frames": [
+            { "file": "reach_01.jpg", "duration_ms": 140 },
+            { "file": "reach_02.jpg", "duration_ms": 140 },
+            { "file": "reach_03.jpg", "duration_ms": 150 },
+            { "file": "reach_04.jpg", "duration_ms": 160 },
+            { "file": "reach_05.jpg", "duration_ms": 220 }
+          ],
+          "next": "sit",
+          "description": "Lean on screen 5 frames."
+        },
+        "cling": {
+          "loop": false,
+          "folder": "sprites/cling",
+          "frame_duration_ms": 500,
+          "frames": [
+            { "file": "cling_01.jpg", "duration_ms": 2500 },
+            { "file": "cling_02.jpg", "duration_ms": 900 },
+            { "file": "cling_03.jpg", "duration_ms": 900 },
+            { "file": "cling_04.jpg", "duration_ms": 900 },
+            { "file": "cling_05.jpg", "duration_ms": 800 }
+          ],
+          "next": "fall",
+          "description": "Drag-release near top → cling slide then fall."
+        },
+        "fall": {
+          "loop": false,
+          "folder": "sprites/fall",
+          "frame_duration_ms": 100,
+          "frames": [
+            { "file": "fall_01.jpg", "duration_ms": 100 },
+            { "file": "fall_02.jpg", "duration_ms": 100 },
+            { "file": "fall_03.jpg", "duration_ms": 100 },
+            { "file": "fall_04.jpg", "duration_ms": 100 },
+            { "file": "fall_05.jpg", "duration_ms": 100 },
+            { "file": "fall_06.jpg", "duration_ms": 120 }
+          ],
+          "next": "sit",
+          "description": "Freefall tumble until floor."
+        },
+        "clean": {
+          "loop": false,
+          "folder": "sprites/clean",
+          "frame_duration_ms": 180,
+          "frames": [
+            { "file": "clean_01.jpg", "duration_ms": 200 },
+            { "file": "clean_02.jpg", "duration_ms": 200 },
+            { "file": "clean_03.jpg", "duration_ms": 220 },
+            { "file": "clean_04.jpg", "duration_ms": 200 }
+          ],
+          "next": "sit",
+          "description": "Groom: lick paw / wash face."
+        },
+        "yawn": {
+          "loop": false,
+          "folder": "sprites/yawn",
+          "frame_duration_ms": 220,
+          "frames": [
+            { "file": "yawn_01.jpg", "duration_ms": 180 },
+            { "file": "yawn_02.jpg", "duration_ms": 320 },
+            { "file": "yawn_03.jpg", "duration_ms": 200 }
+          ],
+          "next": "sit",
+          "description": "Big yawn then close."
+        },
+        "look_up": {
+          "loop": false,
+          "folder": "sprites/look_up",
+          "frame_duration_ms": 260,
+          "frames": [
+            { "file": "look_up_01.jpg", "duration_ms": 280 },
+            { "file": "look_up_02.jpg", "duration_ms": 400 },
+            { "file": "look_up_03.jpg", "duration_ms": 280 }
+          ],
+          "next": "sit",
+          "description": "Glance upward."
+        },
+        "jump": {
+          "loop": false,
+          "folder": "sprites/jump",
+          "frame_duration_ms": 120,
+          "frames": [
+            { "file": "jump_01.jpg", "duration_ms": 140 },
+            { "file": "jump_02.jpg", "duration_ms": 120 },
+            { "file": "jump_03.jpg", "duration_ms": 140 },
+            { "file": "jump_04.jpg", "duration_ms": 120 }
+          ],
+          "next": "sit",
+          "description": "Crouch → launch → air → land with on-screen arc; monitor hop only at edges."
+        },
+        "play": {
+          "loop": false,
+          "folder": "sprites/play",
+          "frame_duration_ms": 100,
+          "frames": [
+            { "file": "play_01.jpg", "duration_ms": 100 },
+            { "file": "play_02.jpg", "duration_ms": 90 },
+            { "file": "play_03.jpg", "duration_ms": 90 },
+            { "file": "play_04.jpg", "duration_ms": 100 },
+            { "file": "play_05.jpg", "duration_ms": 100 },
+            { "file": "play_06.jpg", "duration_ms": 110 },
+            { "file": "play_07.jpg", "duration_ms": 100 },
+            { "file": "play_08.jpg", "duration_ms": 110 }
+          ],
+          "next": "sit",
+          "description": "Solo pounce / bat play with smooth arc motion."
+        },
+        "play_together": {
+          "loop": false,
+          "folder": "sprites/play_together",
+          "frame_duration_ms": 100,
+          "frames": [
+            { "file": "play_together_01.jpg", "duration_ms": 100 },
+            { "file": "play_together_02.jpg", "duration_ms": 90 },
+            { "file": "play_together_03.jpg", "duration_ms": 100 },
+            { "file": "play_together_04.jpg", "duration_ms": 100 },
+            { "file": "play_together_05.jpg", "duration_ms": 110 },
+            { "file": "play_together_06.jpg", "duration_ms": 100 }
+          ],
+          "next": "sit",
+          "description": "Play when both cats meet; pounce motion after approach."
+        }
+      }
+    },
+    "black": {
+      "character": "black_cat",
+      "label": "Black cat",
+      "states": {
+        "sit": {
+          "loop": true,
+          "folder": "sprites/black/sit",
+          "frames": [
+            { "file": "sit_01.jpg", "duration_ms": 1800 },
+            { "file": "sit_02.jpg", "duration_ms": 140 },
+            { "file": "sit_03.jpg", "duration_ms": 900 },
+            { "file": "sit_04.jpg", "duration_ms": 700 }
+          ],
+          "description": "Idle sit (jet black, yellow-green eyes)."
+        },
+        "walk": {
+          "loop": true,
+          "folder": "sprites/black/walk",
+          "frame_duration_ms": 120,
+          "frames": [
+            { "file": "walk_01.jpg", "duration_ms": 120 },
+            { "file": "walk_02.jpg", "duration_ms": 120 }
+          ],
+          "description": "2-frame walk matching orange gait."
+        },
+        "sleep": {
+          "loop": true,
+          "folder": "sprites/black/sleep",
+          "frame_duration_ms": 320,
+          "frames": [
+            { "file": "sleep_01.jpg", "duration_ms": 320 },
+            { "file": "sleep_02.jpg", "duration_ms": 320 },
+            { "file": "sleep_03.jpg", "duration_ms": 360 },
+            { "file": "sleep_04.jpg", "duration_ms": 400 }
+          ],
+          "description": "Curl / breathe / Zz."
+        },
+        "wake": {
+          "loop": false,
+          "folder": "sprites/black/wake",
+          "frame_duration_ms": 180,
+          "frames": [
+            { "file": "wake_01.jpg", "duration_ms": 200 },
+            { "file": "wake_02.jpg", "duration_ms": 180 },
+            { "file": "wake_03.jpg", "duration_ms": 160 },
+            { "file": "wake_04.jpg", "duration_ms": 160 }
+          ],
+          "next": "sit",
+          "description": "Wake → sit."
+        },
+        "pet": {
+          "loop": false,
+          "folder": "sprites/black/pet",
+          "frame_duration_ms": 160,
+          "frames": [
+            { "file": "pet_01.jpg", "duration_ms": 140 },
+            { "file": "pet_02.jpg", "duration_ms": 180 },
+            { "file": "pet_03.jpg", "duration_ms": 160 },
+            { "file": "pet_04.jpg", "duration_ms": 160 }
+          ],
+          "next": "sit",
+          "description": "Pet reaction."
+        },
+        "meow": {
+          "loop": false,
+          "folder": "sprites/black/meow",
+          "frame_duration_ms": 140,
+          "frames": [
+            { "file": "meow_01.jpg", "duration_ms": 100 },
+            { "file": "meow_02.jpg", "duration_ms": 220 },
+            { "file": "meow_03.jpg", "duration_ms": 200 },
+            { "file": "meow_04.jpg", "duration_ms": 120 }
+          ],
+          "next": "sit",
+          "description": "Meow with yellow MEOW bubble on 02–03."
+        },
+        "reach": {
+          "loop": false,
+          "folder": "sprites/black/reach",
+          "frame_duration_ms": 140,
+          "frames": [
+            { "file": "reach_01.jpg", "duration_ms": 140 },
+            { "file": "reach_02.jpg", "duration_ms": 140 },
+            { "file": "reach_03.jpg", "duration_ms": 150 },
+            { "file": "reach_04.jpg", "duration_ms": 160 },
+            { "file": "reach_05.jpg", "duration_ms": 220 }
+          ],
+          "next": "sit",
+          "description": "Lean on screen."
+        },
+        "cling": {
+          "loop": false,
+          "folder": "sprites/black/cling",
+          "frame_duration_ms": 500,
+          "frames": [
+            { "file": "cling_01.jpg", "duration_ms": 2500 },
+            { "file": "cling_02.jpg", "duration_ms": 900 },
+            { "file": "cling_03.jpg", "duration_ms": 900 },
+            { "file": "cling_04.jpg", "duration_ms": 900 },
+            { "file": "cling_05.jpg", "duration_ms": 800 }
+          ],
+          "next": "fall",
+          "description": "Cling with visible claws."
+        },
+        "fall": {
+          "loop": false,
+          "folder": "sprites/black/fall",
+          "frame_duration_ms": 100,
+          "frames": [
+            { "file": "fall_01.jpg", "duration_ms": 100 },
+            { "file": "fall_02.jpg", "duration_ms": 100 },
+            { "file": "fall_03.jpg", "duration_ms": 100 },
+            { "file": "fall_04.jpg", "duration_ms": 100 },
+            { "file": "fall_05.jpg", "duration_ms": 100 },
+            { "file": "fall_06.jpg", "duration_ms": 120 }
+          ],
+          "next": "sit",
+          "description": "Freefall."
+        },
+        "clean": {
+          "loop": false,
+          "folder": "sprites/black/clean",
+          "frame_duration_ms": 180,
+          "frames": [
+            { "file": "clean_01.jpg", "duration_ms": 200 },
+            { "file": "clean_02.jpg", "duration_ms": 200 },
+            { "file": "clean_03.jpg", "duration_ms": 220 },
+            { "file": "clean_04.jpg", "duration_ms": 200 }
+          ],
+          "next": "sit",
+          "description": "Groom: lick paw / wash face."
+        },
+        "yawn": {
+          "loop": false,
+          "folder": "sprites/black/yawn",
+          "frame_duration_ms": 220,
+          "frames": [
+            { "file": "yawn_01.jpg", "duration_ms": 180 },
+            { "file": "yawn_02.jpg", "duration_ms": 320 },
+            { "file": "yawn_03.jpg", "duration_ms": 200 }
+          ],
+          "next": "sit",
+          "description": "Big yawn then close."
+        },
+        "look_up": {
+          "loop": false,
+          "folder": "sprites/black/look_up",
+          "frame_duration_ms": 260,
+          "frames": [
+            { "file": "look_up_01.jpg", "duration_ms": 280 },
+            { "file": "look_up_02.jpg", "duration_ms": 400 },
+            { "file": "look_up_03.jpg", "duration_ms": 280 }
+          ],
+          "next": "sit",
+          "description": "Glance upward."
+        },
+        "jump": {
+          "loop": false,
+          "folder": "sprites/black/jump",
+          "frame_duration_ms": 120,
+          "frames": [
+            { "file": "jump_01.jpg", "duration_ms": 140 },
+            { "file": "jump_02.jpg", "duration_ms": 120 },
+            { "file": "jump_03.jpg", "duration_ms": 140 },
+            { "file": "jump_04.jpg", "duration_ms": 120 }
+          ],
+          "next": "sit",
+          "description": "Crouch → launch → air → land with on-screen arc; monitor hop only at edges."
+        },
+        "play": {
+          "loop": false,
+          "folder": "sprites/black/play",
+          "frame_duration_ms": 100,
+          "frames": [
+            { "file": "play_01.jpg", "duration_ms": 100 },
+            { "file": "play_02.jpg", "duration_ms": 90 },
+            { "file": "play_03.jpg", "duration_ms": 90 },
+            { "file": "play_04.jpg", "duration_ms": 100 },
+            { "file": "play_05.jpg", "duration_ms": 100 },
+            { "file": "play_06.jpg", "duration_ms": 110 },
+            { "file": "play_07.jpg", "duration_ms": 100 },
+            { "file": "play_08.jpg", "duration_ms": 110 }
+          ],
+          "next": "sit",
+          "description": "Solo pounce / bat play with smooth arc motion."
+        },
+        "play_together": {
+          "loop": false,
+          "folder": "sprites/black/play_together",
+          "frame_duration_ms": 100,
+          "frames": [
+            { "file": "play_together_01.jpg", "duration_ms": 100 },
+            { "file": "play_together_02.jpg", "duration_ms": 90 },
+            { "file": "play_together_03.jpg", "duration_ms": 100 },
+            { "file": "play_together_04.jpg", "duration_ms": 100 },
+            { "file": "play_together_05.jpg", "duration_ms": 110 },
+            { "file": "play_together_06.jpg", "duration_ms": 100 }
+          ],
+          "next": "sit",
+          "description": "Play when both cats meet; pounce motion after approach."
+        }
+      }
+    }
+  }
+}
